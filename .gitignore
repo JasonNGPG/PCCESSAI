@@ -1,0 +1,40 @@
+# ── Environment & secrets ─────────────────────────────────────────
+.env
+Copy.env
+- Copy.env
+
+# ── Python ────────────────────────────────────────────────────────
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# ── Runtime artifacts ─────────────────────────────────────────────
+uvicorn.log
+uvicorn_err.log
+api/import_state.json
+
+# ── Build / dist ─────────────────────────────────────────────
+dist/
+
+# ── Office temp files ────────────────────────────────────────
+~$*
+
+# ── Agent skills (user-global) ───────────────────────────────
+.agents/skills/
+
+# ── Archive files ────────────────────────────────────────────
+*.zip
+
+# ── Excluded directories ─────────────────────────────────────────
+Input/
+UAT&BPL/
+DTO_Adventure/
+
+# ── OS / IDE ──────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+*.code-workspaceskills-lock.json

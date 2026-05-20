@@ -1,0 +1,417 @@
+<?xml version="1.0"?>
+<rdf:RDF
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:owl="http://www.w3.org/2002/07/owl#"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+    xmlns:ess="http://pcc-ess.local/ontology/mvp#"
+    xml:base="http://pcc-ess.local/ontology/mvp">
+
+  <owl:Ontology rdf:about="http://pcc-ess.local/ontology/mvp">
+    <rdfs:label>PCC ESS MVP Ontology</rdfs:label>
+    <rdfs:comment>Ontology baseline for PCC ESS Agent MVP. It is designed to open directly in Protege and align with the Neo4j runtime graph.</rdfs:comment>
+  </owl:Ontology>
+
+  <!-- Classes -->
+  <owl:Class rdf:about="http://pcc-ess.local/ontology/mvp#Product"/>
+  <owl:Class rdf:about="http://pcc-ess.local/ontology/mvp#Material"/>
+  <owl:Class rdf:about="http://pcc-ess.local/ontology/mvp#Batch"/>
+  <owl:Class rdf:about="http://pcc-ess.local/ontology/mvp#Supplier"/>
+  <owl:Class rdf:about="http://pcc-ess.local/ontology/mvp#Plant"/>
+  <owl:Class rdf:about="http://pcc-ess.local/ontology/mvp#Warehouse"/>
+  <owl:Class rdf:about="http://pcc-ess.local/ontology/mvp#ProductionLine"/>
+  <owl:Class rdf:about="http://pcc-ess.local/ontology/mvp#MonthlyForecast"/>
+  <owl:Class rdf:about="http://pcc-ess.local/ontology/mvp#WeeklyPlan"/>
+  <owl:Class rdf:about="http://pcc-ess.local/ontology/mvp#DailyPlan"/>
+  <owl:Class rdf:about="http://pcc-ess.local/ontology/mvp#PlanDelta"/>
+  <owl:Class rdf:about="http://pcc-ess.local/ontology/mvp#ImpactAssessment"/>
+  <owl:Class rdf:about="http://pcc-ess.local/ontology/mvp#ProductionRecord"/>
+  <owl:Class rdf:about="http://pcc-ess.local/ontology/mvp#ReleaseRecord"/>
+  <owl:Class rdf:about="http://pcc-ess.local/ontology/mvp#InventorySnapshot"/>
+  <owl:Class rdf:about="http://pcc-ess.local/ontology/mvp#MovementRecord"/>
+  <owl:Class rdf:about="http://pcc-ess.local/ontology/mvp#Rule"/>
+  <owl:Class rdf:about="http://pcc-ess.local/ontology/mvp#ExceptionCase"/>
+  <owl:Class rdf:about="http://pcc-ess.local/ontology/mvp#RiskSignal"/>
+  <owl:Class rdf:about="http://pcc-ess.local/ontology/mvp#SeverityLevel"/>
+  <owl:Class rdf:about="http://pcc-ess.local/ontology/mvp#DDSMeeting"/>
+  <owl:Class rdf:about="http://pcc-ess.local/ontology/mvp#Decision"/>
+  <owl:Class rdf:about="http://pcc-ess.local/ontology/mvp#ActionItem"/>
+  <owl:Class rdf:about="http://pcc-ess.local/ontology/mvp#Constraint"/>
+  <owl:Class rdf:about="http://pcc-ess.local/ontology/mvp#CycleCountTask"/>
+  <owl:Class rdf:about="http://pcc-ess.local/ontology/mvp#CountResult"/>
+  <owl:Class rdf:about="http://pcc-ess.local/ontology/mvp#VarianceCase"/>
+  <owl:Class rdf:about="http://pcc-ess.local/ontology/mvp#IntegrityLog"/>
+  <owl:Class rdf:about="http://pcc-ess.local/ontology/mvp#SourceFile"/>
+  <owl:Class rdf:about="http://pcc-ess.local/ontology/mvp#Sheet"/>
+  <owl:Class rdf:about="http://pcc-ess.local/ontology/mvp#CellEvidence"/>
+  <owl:Class rdf:about="http://pcc-ess.local/ontology/mvp#VersionRecord"/>
+  <owl:Class rdf:about="http://pcc-ess.local/ontology/mvp#ORRun"/>
+  <owl:Class rdf:about="http://pcc-ess.local/ontology/mvp#OptimizationScenario"/>
+
+  <!-- Object properties -->
+  <owl:ObjectProperty rdf:about="http://pcc-ess.local/ontology/mvp#belongsToProduct">
+    <rdfs:domain rdf:resource="http://pcc-ess.local/ontology/mvp#Batch"/>
+    <rdfs:range rdf:resource="http://pcc-ess.local/ontology/mvp#Product"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="http://pcc-ess.local/ontology/mvp#belongsToMaterial">
+    <rdfs:domain rdf:resource="http://pcc-ess.local/ontology/mvp#Batch"/>
+    <rdfs:range rdf:resource="http://pcc-ess.local/ontology/mvp#Material"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="http://pcc-ess.local/ontology/mvp#suppliedBy">
+    <rdfs:domain rdf:resource="http://pcc-ess.local/ontology/mvp#Batch"/>
+    <rdfs:range rdf:resource="http://pcc-ess.local/ontology/mvp#Supplier"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="http://pcc-ess.local/ontology/mvp#forBatch">
+    <rdfs:domain rdf:resource="http://pcc-ess.local/ontology/mvp#InventorySnapshot"/>
+    <rdfs:range rdf:resource="http://pcc-ess.local/ontology/mvp#Batch"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="http://pcc-ess.local/ontology/mvp#atLocation">
+    <rdfs:domain rdf:resource="http://pcc-ess.local/ontology/mvp#InventorySnapshot"/>
+    <rdfs:range rdf:resource="http://pcc-ess.local/ontology/mvp#Warehouse"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="http://pcc-ess.local/ontology/mvp#produces">
+    <rdfs:domain rdf:resource="http://pcc-ess.local/ontology/mvp#ProductionRecord"/>
+    <rdfs:range rdf:resource="http://pcc-ess.local/ontology/mvp#Product"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="http://pcc-ess.local/ontology/mvp#consumes">
+    <rdfs:domain rdf:resource="http://pcc-ess.local/ontology/mvp#ProductionRecord"/>
+    <rdfs:range rdf:resource="http://pcc-ess.local/ontology/mvp#Material"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="http://pcc-ess.local/ontology/mvp#plansProduct">
+    <rdfs:domain rdf:resource="http://pcc-ess.local/ontology/mvp#DailyPlan"/>
+    <rdfs:range rdf:resource="http://pcc-ess.local/ontology/mvp#Product"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="http://pcc-ess.local/ontology/mvp#forecastsProduct">
+    <rdfs:domain rdf:resource="http://pcc-ess.local/ontology/mvp#MonthlyForecast"/>
+    <rdfs:range rdf:resource="http://pcc-ess.local/ontology/mvp#Product"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="http://pcc-ess.local/ontology/mvp#comparesFrom"/>
+  <owl:ObjectProperty rdf:about="http://pcc-ess.local/ontology/mvp#comparesTo"/>
+
+  <owl:ObjectProperty rdf:about="http://pcc-ess.local/ontology/mvp#assessesEntity"/>
+
+  <owl:ObjectProperty rdf:about="http://pcc-ess.local/ontology/mvp#triggeredByRule">
+    <rdfs:domain rdf:resource="http://pcc-ess.local/ontology/mvp#ExceptionCase"/>
+    <rdfs:range rdf:resource="http://pcc-ess.local/ontology/mvp#Rule"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="http://pcc-ess.local/ontology/mvp#aboutEntity">
+    <rdfs:domain rdf:resource="http://pcc-ess.local/ontology/mvp#ExceptionCase"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="http://pcc-ess.local/ontology/mvp#derivedFrom">
+    <rdfs:domain rdf:resource="http://pcc-ess.local/ontology/mvp#ExceptionCase"/>
+    <rdfs:range rdf:resource="http://pcc-ess.local/ontology/mvp#SourceFile"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="http://pcc-ess.local/ontology/mvp#hasEvidence">
+    <rdfs:domain rdf:resource="http://pcc-ess.local/ontology/mvp#ExceptionCase"/>
+    <rdfs:range rdf:resource="http://pcc-ess.local/ontology/mvp#CellEvidence"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="http://pcc-ess.local/ontology/mvp#hasRiskSignal">
+    <rdfs:domain rdf:resource="http://pcc-ess.local/ontology/mvp#ExceptionCase"/>
+    <rdfs:range rdf:resource="http://pcc-ess.local/ontology/mvp#RiskSignal"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="http://pcc-ess.local/ontology/mvp#resolves">
+    <rdfs:domain rdf:resource="http://pcc-ess.local/ontology/mvp#Decision"/>
+    <rdfs:range rdf:resource="http://pcc-ess.local/ontology/mvp#ExceptionCase"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="http://pcc-ess.local/ontology/mvp#createsConstraint">
+    <rdfs:domain rdf:resource="http://pcc-ess.local/ontology/mvp#Decision"/>
+    <rdfs:range rdf:resource="http://pcc-ess.local/ontology/mvp#Constraint"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="http://pcc-ess.local/ontology/mvp#createsActionItem">
+    <rdfs:domain rdf:resource="http://pcc-ess.local/ontology/mvp#Decision"/>
+    <rdfs:range rdf:resource="http://pcc-ess.local/ontology/mvp#ActionItem"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="http://pcc-ess.local/ontology/mvp#capturesDecision">
+    <rdfs:domain rdf:resource="http://pcc-ess.local/ontology/mvp#DDSMeeting"/>
+    <rdfs:range rdf:resource="http://pcc-ess.local/ontology/mvp#Decision"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="http://pcc-ess.local/ontology/mvp#appliesTo">
+    <rdfs:domain rdf:resource="http://pcc-ess.local/ontology/mvp#Constraint"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="http://pcc-ess.local/ontology/mvp#derivedFromCount">
+    <rdfs:domain rdf:resource="http://pcc-ess.local/ontology/mvp#VarianceCase"/>
+    <rdfs:range rdf:resource="http://pcc-ess.local/ontology/mvp#CountResult"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="http://pcc-ess.local/ontology/mvp#belongsToFile">
+    <rdfs:domain rdf:resource="http://pcc-ess.local/ontology/mvp#CellEvidence"/>
+    <rdfs:range rdf:resource="http://pcc-ess.local/ontology/mvp#SourceFile"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="http://pcc-ess.local/ontology/mvp#hasVersion">
+    <rdfs:domain rdf:resource="http://pcc-ess.local/ontology/mvp#SourceFile"/>
+    <rdfs:range rdf:resource="http://pcc-ess.local/ontology/mvp#VersionRecord"/>
+  </owl:ObjectProperty>
+
+  <!-- Data properties -->
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#productCode"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#description"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#msuFactor"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#speed"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#uom"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#category"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#materialCode"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#shelfLifeDays"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#testValidityDays"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#materialType"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#batchNo"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#productionDate"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#expiryDate"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#testExpiryDate"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#releaseStatus"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#snapshotId"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#snapshotDate"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#qty"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#msu"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#releasedQty"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#blockedQty"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#stockStatus"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#productionRecordId"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#actualQty"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#actualMSU"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#lineCode"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#ruleCode"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#ruleName"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#ruleCategory"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#phaseEnabledFrom"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#severityDefault"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#exceptionId"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#triggerReason"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#status"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#createdAt"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#severity"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#decisionId"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#decisionType"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#owner"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#dueDate"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#comment"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#meetingId"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#meetingDate"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#cadence"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#topicSummary"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#actionItemId"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#constraintId"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#constraintType"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#fileName"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#fileType"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#sourceChannel"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#receivedAt"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#sourceFileId"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#versionId"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#evidenceId"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#sheetName"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#cellAddress"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#cellValue"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#formula"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#riskSignalId"/>
+  <owl:DatatypeProperty rdf:about="http://pcc-ess.local/ontology/mvp#riskSignalType"/>
+
+  <!-- Controlled values -->
+  <owl:NamedIndividual rdf:about="http://pcc-ess.local/ontology/mvp#Critical">
+    <rdf:type rdf:resource="http://pcc-ess.local/ontology/mvp#SeverityLevel"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="http://pcc-ess.local/ontology/mvp#High">
+    <rdf:type rdf:resource="http://pcc-ess.local/ontology/mvp#SeverityLevel"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="http://pcc-ess.local/ontology/mvp#Medium">
+    <rdf:type rdf:resource="http://pcc-ess.local/ontology/mvp#SeverityLevel"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="http://pcc-ess.local/ontology/mvp#Low">
+    <rdf:type rdf:resource="http://pcc-ess.local/ontology/mvp#SeverityLevel"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="http://pcc-ess.local/ontology/mvp#Info">
+    <rdf:type rdf:resource="http://pcc-ess.local/ontology/mvp#SeverityLevel"/>
+  </owl:NamedIndividual>
+
+  <!-- Sample individuals for Protege display -->
+  <owl:NamedIndividual rdf:about="http://pcc-ess.local/ontology/mvp#Plant_TJ">
+    <rdf:type rdf:resource="http://pcc-ess.local/ontology/mvp#Plant"/>
+    <rdfs:label>TJ Plant</rdfs:label>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="http://pcc-ess.local/ontology/mvp#Warehouse_FG_01">
+    <rdf:type rdf:resource="http://pcc-ess.local/ontology/mvp#Warehouse"/>
+    <rdfs:label>FG Warehouse</rdfs:label>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="http://pcc-ess.local/ontology/mvp#Line_01">
+    <rdf:type rdf:resource="http://pcc-ess.local/ontology/mvp#ProductionLine"/>
+    <ess:lineCode>LINE-01</ess:lineCode>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="http://pcc-ess.local/ontology/mvp#Product_FG_001">
+    <rdf:type rdf:resource="http://pcc-ess.local/ontology/mvp#Product"/>
+    <ess:productCode>FG-001</ess:productCode>
+    <ess:description>Sample finished goods product</ess:description>
+    <ess:msuFactor rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.0</ess:msuFactor>
+    <ess:speed rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">120.0</ess:speed>
+    <ess:uom>CASE</ess:uom>
+    <ess:category>FG</ess:category>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="http://pcc-ess.local/ontology/mvp#Material_RM_001">
+    <rdf:type rdf:resource="http://pcc-ess.local/ontology/mvp#Material"/>
+    <ess:materialCode>RM-001</ess:materialCode>
+    <ess:description>Sample raw material</ess:description>
+    <ess:shelfLifeDays rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">180</ess:shelfLifeDays>
+    <ess:testValidityDays rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">90</ess:testValidityDays>
+    <ess:materialType>RM</ess:materialType>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="http://pcc-ess.local/ontology/mvp#Supplier_SUP_001">
+    <rdf:type rdf:resource="http://pcc-ess.local/ontology/mvp#Supplier"/>
+    <rdfs:label>SUP-001</rdfs:label>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="http://pcc-ess.local/ontology/mvp#Batch_FG_20260414_01">
+    <rdf:type rdf:resource="http://pcc-ess.local/ontology/mvp#Batch"/>
+    <ess:batchNo>BATCH-FG-20260414-01</ess:batchNo>
+    <ess:productionDate>2026-04-14</ess:productionDate>
+    <ess:expiryDate>2026-07-13</ess:expiryDate>
+    <ess:releaseStatus>Released</ess:releaseStatus>
+    <ess:belongsToProduct rdf:resource="http://pcc-ess.local/ontology/mvp#Product_FG_001"/>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="http://pcc-ess.local/ontology/mvp#Batch_RM_20260410_01">
+    <rdf:type rdf:resource="http://pcc-ess.local/ontology/mvp#Batch"/>
+    <ess:batchNo>BATCH-RM-20260410-01</ess:batchNo>
+    <ess:productionDate>2026-04-10</ess:productionDate>
+    <ess:expiryDate>2026-10-07</ess:expiryDate>
+    <ess:testExpiryDate>2026-07-09</ess:testExpiryDate>
+    <ess:releaseStatus>PendingRelease</ess:releaseStatus>
+    <ess:belongsToMaterial rdf:resource="http://pcc-ess.local/ontology/mvp#Material_RM_001"/>
+    <ess:suppliedBy rdf:resource="http://pcc-ess.local/ontology/mvp#Supplier_SUP_001"/>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="http://pcc-ess.local/ontology/mvp#Inventory_20260414_FG_01">
+    <rdf:type rdf:resource="http://pcc-ess.local/ontology/mvp#InventorySnapshot"/>
+    <ess:snapshotId>INV-2026-04-14-FG-01</ess:snapshotId>
+    <ess:snapshotDate>2026-04-14</ess:snapshotDate>
+    <ess:qty rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2500</ess:qty>
+    <ess:msu rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">132.4</ess:msu>
+    <ess:releasedQty rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2400</ess:releasedQty>
+    <ess:blockedQty rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">100</ess:blockedQty>
+    <ess:stockStatus>Available</ess:stockStatus>
+    <ess:forBatch rdf:resource="http://pcc-ess.local/ontology/mvp#Batch_FG_20260414_01"/>
+    <ess:atLocation rdf:resource="http://pcc-ess.local/ontology/mvp#Warehouse_FG_01"/>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="http://pcc-ess.local/ontology/mvp#ProductionRecord_20260414_01">
+    <rdf:type rdf:resource="http://pcc-ess.local/ontology/mvp#ProductionRecord"/>
+    <ess:productionRecordId>PRODREC-2026-04-14-01</ess:productionRecordId>
+    <ess:productionDate>2026-04-14</ess:productionDate>
+    <ess:actualQty rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1800</ess:actualQty>
+    <ess:actualMSU rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">95.1</ess:actualMSU>
+    <ess:lineCode>LINE-01</ess:lineCode>
+    <ess:produces rdf:resource="http://pcc-ess.local/ontology/mvp#Product_FG_001"/>
+    <ess:consumes rdf:resource="http://pcc-ess.local/ontology/mvp#Material_RM_001"/>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="http://pcc-ess.local/ontology/mvp#Rule_FG_115_MSU">
+    <rdf:type rdf:resource="http://pcc-ess.local/ontology/mvp#Rule"/>
+    <ess:ruleCode>FG_115_MSU</ess:ruleCode>
+    <ess:ruleName>Finished goods MSU threshold</ess:ruleName>
+    <ess:ruleCategory>Inventory</ess:ruleCategory>
+    <ess:phaseEnabledFrom>MVP</ess:phaseEnabledFrom>
+    <ess:severityDefault>High</ess:severityDefault>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="http://pcc-ess.local/ontology/mvp#SourceFile_FG_Inventory">
+    <rdf:type rdf:resource="http://pcc-ess.local/ontology/mvp#SourceFile"/>
+    <ess:sourceFileId>SRC-FG-INV-001</ess:sourceFileId>
+    <ess:fileName>inventory_fg_apr_2026.xlsx</ess:fileName>
+    <ess:fileType>xlsx</ess:fileType>
+    <ess:sourceChannel>email</ess:sourceChannel>
+    <ess:receivedAt>2026-04-14T08:00:00</ess:receivedAt>
+    <ess:versionId>V20260414</ess:versionId>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="http://pcc-ess.local/ontology/mvp#CellEvidence_P72">
+    <rdf:type rdf:resource="http://pcc-ess.local/ontology/mvp#CellEvidence"/>
+    <ess:evidenceId>EVD-001</ess:evidenceId>
+    <ess:sheetName>FG Inventory</ess:sheetName>
+    <ess:cellAddress>P72</ess:cellAddress>
+    <ess:cellValue>132.4</ess:cellValue>
+    <ess:formula>=M72*N72</ess:formula>
+    <ess:belongsToFile rdf:resource="http://pcc-ess.local/ontology/mvp#SourceFile_FG_Inventory"/>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="http://pcc-ess.local/ontology/mvp#RiskSignal_Overstock_001">
+    <rdf:type rdf:resource="http://pcc-ess.local/ontology/mvp#RiskSignal"/>
+    <ess:riskSignalId>RS-001</ess:riskSignalId>
+    <ess:riskSignalType>Overstock</ess:riskSignalType>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="http://pcc-ess.local/ontology/mvp#Exception_FG_115_MSU_001">
+    <rdf:type rdf:resource="http://pcc-ess.local/ontology/mvp#ExceptionCase"/>
+    <ess:exceptionId>EXC-2026-04-14-001</ess:exceptionId>
+    <ess:triggerReason>FG inventory MSU exceeded 115 threshold.</ess:triggerReason>
+    <ess:status>Open</ess:status>
+    <ess:createdAt>2026-04-14T09:10:00</ess:createdAt>
+    <ess:severity>High</ess:severity>
+    <ess:triggeredByRule rdf:resource="http://pcc-ess.local/ontology/mvp#Rule_FG_115_MSU"/>
+    <ess:aboutEntity rdf:resource="http://pcc-ess.local/ontology/mvp#Product_FG_001"/>
+    <ess:derivedFrom rdf:resource="http://pcc-ess.local/ontology/mvp#SourceFile_FG_Inventory"/>
+    <ess:hasEvidence rdf:resource="http://pcc-ess.local/ontology/mvp#CellEvidence_P72"/>
+    <ess:hasRiskSignal rdf:resource="http://pcc-ess.local/ontology/mvp#RiskSignal_Overstock_001"/>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="http://pcc-ess.local/ontology/mvp#DDS_20260415_AM">
+    <rdf:type rdf:resource="http://pcc-ess.local/ontology/mvp#DDSMeeting"/>
+    <ess:meetingId>DDS-2026-04-15-AM</ess:meetingId>
+    <ess:meetingDate>2026-04-15</ess:meetingDate>
+    <ess:cadence>Daily</ess:cadence>
+    <ess:topicSummary>FG inventory exception review</ess:topicSummary>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="http://pcc-ess.local/ontology/mvp#ActionItem_20260415_01">
+    <rdf:type rdf:resource="http://pcc-ess.local/ontology/mvp#ActionItem"/>
+    <ess:actionItemId>ACT-2026-04-15-001</ess:actionItemId>
+    <ess:owner>ESS Planner</ess:owner>
+    <ess:dueDate>2026-04-16</ess:dueDate>
+    <ess:comment>Validate shipment pull-forward options.</ess:comment>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="http://pcc-ess.local/ontology/mvp#Constraint_20260415_01">
+    <rdf:type rdf:resource="http://pcc-ess.local/ontology/mvp#Constraint"/>
+    <ess:constraintId>CONS-2026-04-15-001</ess:constraintId>
+    <ess:constraintType>InventoryConstraint</ess:constraintType>
+    <ess:status>Active</ess:status>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="http://pcc-ess.local/ontology/mvp#Decision_20260415_01">
+    <rdf:type rdf:resource="http://pcc-ess.local/ontology/mvp#Decision"/>
+    <ess:decisionId>DEC-2026-04-15-001</ess:decisionId>
+    <ess:decisionType>Adjust</ess:decisionType>
+    <ess:owner>ESS Lead</ess:owner>
+    <ess:dueDate>2026-04-16</ess:dueDate>
+    <ess:comment>Reduce next daily plan by 10 percent and monitor release progress.</ess:comment>
+    <ess:resolves rdf:resource="http://pcc-ess.local/ontology/mvp#Exception_FG_115_MSU_001"/>
+    <ess:createsActionItem rdf:resource="http://pcc-ess.local/ontology/mvp#ActionItem_20260415_01"/>
+    <ess:createsConstraint rdf:resource="http://pcc-ess.local/ontology/mvp#Constraint_20260415_01"/>
+  </owl:NamedIndividual>
+
+  <rdf:Description rdf:about="http://pcc-ess.local/ontology/mvp#DDS_20260415_AM">
+    <ess:capturesDecision rdf:resource="http://pcc-ess.local/ontology/mvp#Decision_20260415_01"/>
+  </rdf:Description>
+
+</rdf:RDF>

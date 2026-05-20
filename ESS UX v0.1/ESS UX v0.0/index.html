@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PCC ESS Agent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Aptos:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://unpkg.com/vis-network@9.1.9/standalone/umd/vis-network.min.js"></script>
+  <script src="chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">ESS</div>
+        <div>
+          <p class="eyebrow">P&amp;G PCC</p>
+          <h1>PCC ESS Agent</h1>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="top-link" data-jump="overview">Overview</button>
+        <button class="top-link" data-jump="daily">Daily</button>
+        <button class="top-link" data-jump="graph">Knowledge Graph</button>
+      </div>
+    </header>
+
+    <div class="subbar">
+      <div class="breadcrumb">PCC ESS Agent / <span id="current-section-label">Overview</span></div>
+      <div class="pill-row">
+        <span class="pill">Human in the loop</span>
+        <span class="pill">Exception first</span>
+        <span class="pill is-dynamic-scope" id="scope-pill">Not MVP Scope</span>
+        <span class="pill is-live" id="snapshot-pill">快照：加载中…</span>
+      </div>
+    </div>
+
+    <div class="alert-stack" id="entry-alert-stack" aria-live="polite"></div>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <p class="sidebar-title">Navigation</p>
+        <nav class="nav-list">
+          <button class="nav-item is-active" data-section="overview">Overview</button>
+          <button class="nav-item" data-section="monthly">Monthly</button>
+          <button class="nav-item" data-section="weekly">Weekly</button>
+          <button class="nav-item" data-section="daily">Daily</button>
+          <button class="nav-item" data-section="dds">DDS</button>
+          <button class="nav-item" data-section="cycle">Cycle Count</button>
+          <button class="nav-item" data-section="graph">Knowledge Graph</button>
+          <button class="nav-item" data-section="copilot">Copilot</button>
+        </nav>
+
+        <div class="sidebar-card">
+          <p class="sidebar-title">Current Page</p>
+          <strong id="current-area-title">Overview</strong>
+          <p id="current-view-copy">What PCC ESS Agent is, what it could do, and where each functional module fits.</p>
+        </div>
+      </aside>
+
+      <main class="content">
+        <section class="page-section is-visible" id="overview">
+          <div class="hero">
+            <div>
+              <p class="eyebrow">Overview</p>
+              <h2>What is PCC ESS Agent?</h2>
+              <p class="hero-copy">PCC ESS Agent is a decision-support workspace for ESS teams. It structures planning, exception monitoring, meeting decisions, and inventory integrity into one simple operating interface without replacing human business judgment.</p>
+            </div>
+            <div class="hero-actions">
+              <button class="primary-button prompt-button" data-prompt="What is PCC ESS Agent?">Ask overview</button>
+              <button class="ghost-button" data-jump="daily">Open Daily dashboard</button>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <span class="label">批次总数</span>
+              <strong data-live="ov.batches">—</strong>
+              <p>图库中已收录的 Batch 节点数（FG + RM）。</p>
+            </article>
+            <article class="stat-card">
+              <span class="label">产品 SKU</span>
+              <strong data-live="ov.products">—</strong>
+              <p>宝洁 FG 产品总数。</p>
+            </article>
+            <article class="stat-card">
+              <span class="label">激活异常</span>
+              <strong data-live="ov.exceptions">—</strong>
+              <p>ExceptionCase 节点总数，点击 Daily 查看详情。</p>
+            </article>
+          </div>
+
+          <div class="split-grid">
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">What it could do</p>
+                  <h3>Functional scope</h3>
+                </div>
+              </div>
+              <div class="card-grid">
+                <article class="mini-card">
+                  <h4>Monthly intake</h4>
+                  <p>Receive 6M forecast and create a clean reference view.</p>
+                </article>
+                <article class="mini-card">
+                  <h4>Weekly review</h4>
+                  <p>Highlight plan deltas and support manual escalation.</p>
+                </article>
+                <article class="mini-card">
+                  <h4>Daily exception monitoring</h4>
+                  <p>Surface 115 MSU and shelf-life risk items in one list.</p>
+                </article>
+                <article class="mini-card">
+                  <h4>DDS support</h4>
+                  <p>Prepare briefs and capture decisions with owners and follow-up.</p>
+                </article>
+                <article class="mini-card">
+                  <h4>Cycle Count traceability</h4>
+                  <p>Track count results, mismatches, and investigations.</p>
+                </article>
+                <article class="mini-card">
+                  <h4>Knowledge graph</h4>
+                  <p>Show relationships between process, data, actor, risk, and decision objects.</p>
+                </article>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">5 Functional dashboards</p>
+                  <h3>Jump to a subpage</h3>
+                </div>
+              </div>
+              <div class="quick-links">
+                <button class="quick-link" data-jump="monthly">Monthly dashboard</button>
+                <button class="quick-link" data-jump="weekly">Weekly dashboard</button>
+                <button class="quick-link" data-jump="daily">Daily dashboard</button>
+                <button class="quick-link" data-jump="dds">DDS dashboard</button>
+                <button class="quick-link" data-jump="cycle">Cycle Count dashboard</button>
+                <button class="quick-link" data-jump="graph">Knowledge Graph view</button>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="page-section" id="monthly">
+          <div class="section-banner">
+            <div>
+              <p class="eyebrow">Monthly Dashboard</p>
+              <h2>6M Forecast Reference Intake</h2>
+            </div>
+            <button class="secondary-button prompt-button" data-prompt="What does Monthly dashboard do?">Ask Monthly</button>
+          </div>
+          <div class="dashboard-grid three-up">
+            <article class="dashboard-card">
+              <span class="label">Input</span>
+              <strong>PSC forecast file</strong>
+              <p>Receive version, period, source, and SKU scope from the Monthly forecast.</p>
+            </article>
+            <article class="dashboard-card">
+              <span class="label">Main view</span>
+              <strong>Reference view</strong>
+              <p>Provide ESS with a clean baseline for later Weekly and Daily review.</p>
+            </article>
+            <article class="dashboard-card">
+              <span class="label">Boundary</span>
+              <strong>No PSI automation</strong>
+              <p>MVP keeps Monthly as intake and reference only.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="page-section" id="weekly">
+          <div class="section-banner">
+            <div>
+              <p class="eyebrow">Weekly Dashboard</p>
+              <h2>8W Rolling Plan Review</h2>
+            </div>
+            <button class="secondary-button prompt-button" data-prompt="What does Weekly dashboard do?">Ask Weekly</button>
+          </div>
+          <div class="dashboard-grid three-up">
+            <article class="dashboard-card">
+              <span class="label">Input</span>
+              <strong>8W rolling plan</strong>
+              <p>Structure incoming Weekly plan data from PSC.</p>
+            </article>
+            <article class="dashboard-card">
+              <span class="label">Main view</span>
+              <strong>Delta highlight</strong>
+              <p>Show meaningful differences against the Monthly reference.</p>
+            </article>
+            <article class="dashboard-card">
+              <span class="label">Decision</span>
+              <strong>Manual escalation</strong>
+              <p>ESS SPOC decides whether DDS is needed.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="page-section" id="daily">
+          <div class="section-banner">
+            <div>
+              <p class="eyebrow">Daily Dashboard</p>
+              <h2>Production / Release / Inventory Exceptions</h2>
+            </div>
+            <button class="secondary-button prompt-button" data-prompt="What does Daily dashboard do?">Ask Daily</button>
+          </div>
+          <div class="daily-alert-grid" id="daily-alert-grid"></div>
+          <div class="dashboard-grid four-up">
+            <article class="dashboard-card focus-card">
+              <span class="label">🟢 GREEN ≤0-60天</span>
+              <strong data-live="daily.green">—</strong>
+              <p>健康库龄批次数。</p>
+            </article>
+            <article class="dashboard-card">
+              <span class="label">🟡 YELLOW 61-89天</span>
+              <strong data-live="daily.yellow">—</strong>
+              <p>进入预警区间的批次数。</p>
+            </article>
+            <article class="dashboard-card">
+              <span class="label">🔴 RED ≥90天</span>
+              <strong data-live="daily.red">—</strong>
+              <p>最高优先级报废风险批次数。</p>
+            </article>
+            <article class="dashboard-card">
+              <span class="label">❄️ 冻结/破箱</span>
+              <strong data-live="daily.frozen">—</strong>
+              <p>releaseStatus = Frozen 的批次。</p>
+            </article>
+          </div>
+
+          <section class="panel" style="margin-top:16px">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Exception List</p>
+                <h3>当前 Open ExceptionCase（实时）</h3>
+              </div>
+              <span class="label" data-live="daily.excCount">—</span>
+            </div>
+            <div class="table-wrap" id="daily-exception-table">
+              <p class="muted-note">加载中…</p>
+            </div>
+          </section>
+
+          <section class="panel" style="margin-top:16px">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Top Aging Batches</p>
+                <h3>库龄 Top 5 批次</h3>
+              </div>
+              <button class="ghost-button prompt-button" data-prompt="库龄全部批次排行">查看全部</button>
+            </div>
+            <div class="table-wrap" id="daily-top-aging">
+              <p class="muted-note">加载中…</p>
+            </div>
+          </section>
+
+          <section class="panel" style="margin-top:16px">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Production Plan</p>
+                <h3>后续排产计划（BY 生产线 / SKU）</h3>
+              </div>
+              <button class="ghost-button prompt-button" data-prompt="生产计划">查看全部</button>
+            </div>
+            <div class="mode-switch" role="tablist" id="prod-plan-tabs" style="margin:8px 0 12px">
+              <button class="mode-btn is-active" data-prod-line="宝洁线">宝洁线</button>
+              <button class="mode-btn" data-prod-line="二线">二线</button>
+              <button class="mode-btn" data-prod-line="裹膜">裹膜</button>
+            </div>
+            <div id="prod-plan-summary" style="display:flex;gap:24px;padding:4px 0 8px;font-size:13px"></div>
+            <div class="table-wrap" id="daily-production-plan">
+              <p class="muted-note">加载中…</p>
+            </div>
+          </section>
+
+          <section class="panel" style="margin-top:16px">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Shipment Plan</p>
+                <h3>发货明细</h3>
+              </div>
+              <button class="ghost-button prompt-button" data-prompt="发运计划">查看全部</button>
+            </div>
+            <div id="daily-shipment-summary" style="display:flex;gap:24px;padding:8px 0 4px;font-size:13px"></div>
+            <div class="table-wrap" id="daily-shipment-plan">
+              <p class="muted-note">加载中…</p>
+            </div>
+          </section>
+        </section>
+
+        <section class="page-section" id="dds">
+          <div class="section-banner">
+            <div>
+              <p class="eyebrow">DDS Dashboard</p>
+              <h2>Decision and Alignment Workspace</h2>
+            </div>
+            <button class="secondary-button prompt-button" data-prompt="DDS 决策">Ask DDS</button>
+          </div>
+          <div class="dashboard-grid three-up">
+            <article class="dashboard-card">
+              <span class="label">会议次数</span>
+              <strong data-live="dds.meetingCount">—</strong>
+              <p>已捕获的 DDS 会议总数。</p>
+            </article>
+            <article class="dashboard-card">
+              <span class="label">决策数</span>
+              <strong data-live="dds.decisionCount">—</strong>
+              <p>录入的 Decision 节点。</p>
+            </article>
+            <article class="dashboard-card">
+              <span class="label">跟踪行动项</span>
+              <strong data-live="dds.actionCount">—</strong>
+              <p>ActionItem 总数。</p>
+            </article>
+          </div>
+
+          <section class="panel" style="margin-top:16px">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Decision Log</p>
+                <h3>近期 DDS 决策（实时）</h3>
+              </div>
+            </div>
+            <div class="table-wrap" id="dds-decision-table">
+              <p class="muted-note">加载中…</p>
+            </div>
+          </section>
+
+          <div class="split-grid" style="margin-top:16px">
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">MSU Composition</p>
+                  <h3>库存 MSU 成分（按模块）</h3>
+                </div>
+                <span class="label" id="msu-comp-total">—</span>
+              </div>
+              <div style="position:relative;height:320px">
+                <canvas id="chart-msu-composition" style="width:100%;height:100%"></canvas>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">MSU by SKU</p>
+                  <h3>库存 MSU 成分（按 SKU）</h3>
+                </div>
+                <span class="label" id="msu-sku-total">—</span>
+              </div>
+              <div style="padding:4px 0 8px">
+                <select id="sku-filter" style="width:100%;padding:6px 8px;background:#1a1a2e;color:#ccc;border:1px solid #333;border-radius:4px;font-size:13px">
+                  <option value="__ALL__">全部 SKU</option>
+                </select>
+              </div>
+              <div style="position:relative;height:320px">
+                <canvas id="chart-msu-by-sku" style="width:100%;height:100%"></canvas>
+              </div>
+            </section>
+          </div>
+
+          <section class="panel" style="margin-top:16px">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Release Status</p>
+                <h3>库存放行状态分布</h3>
+              </div>
+              <span class="label" id="release-status-total">—</span>
+            </div>
+            <div style="position:relative;height:320px">
+              <canvas id="chart-release-status" style="width:100%;height:100%"></canvas>
+            </div>
+          </section>
+        </section>
+
+        <section class="page-section" id="cycle">
+          <div class="section-banner">
+            <div>
+              <p class="eyebrow">Cycle Count Dashboard</p>
+              <h2>Inventory Count and Investigation</h2>
+            </div>
+            <button class="secondary-button prompt-button" data-prompt="What does Cycle Count dashboard do?">Ask Cycle Count</button>
+          </div>
+          <div class="dashboard-grid three-up">
+            <article class="dashboard-card">
+              <span class="label">Plan</span>
+              <strong>Count trigger</strong>
+              <p>Generate scheduled count tasks and item/location lists.</p>
+            </article>
+            <article class="dashboard-card">
+              <span class="label">Compare</span>
+              <strong>System vs physical</strong>
+              <p>Check whether actual count matches system records.</p>
+            </article>
+            <article class="dashboard-card">
+              <span class="label">Outcome</span>
+              <strong>Archive or investigate</strong>
+              <p>Archive matches and route mismatches for root-cause follow-up.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="page-section" id="graph">
+          <div class="section-banner">
+            <div>
+              <p class="eyebrow">Knowledge Graph</p>
+              <h2>Neo4j-style relationship view and maintenance</h2>
+            </div>
+            <button class="secondary-button prompt-button" data-prompt="What does Knowledge Graph page do?">Ask Graph</button>
+          </div>
+
+          <div class="split-grid">
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Graph view · 实时本体关系</p>
+                  <h3 data-live="graph.networkTitle">Relationship map</h3>
+                </div>
+                <div class="graph-toolbar">
+                  <div class="mode-switch" role="tablist">
+                    <button class="mode-btn is-active" data-graph-mode="schema">本体 Schema</button>
+                    <button class="mode-btn" data-graph-mode="data">实例 Data</button>
+                  </div>
+                  <select id="graph-filter" class="graph-select" disabled>
+                    <option value="">全部节点类型</option>
+                  </select>
+                  <button class="ghost-button" id="graph-refresh">刷新</button>
+                </div>
+              </div>
+              <div class="graph-live" id="graph-live">
+                <p class="muted-note" style="padding:20px">加载图数据…</p>
+                <div class="node-popover" id="node-popover" hidden>
+                  <button class="node-popover-close" id="node-popover-close" aria-label="关闭">×</button>
+                  <div class="node-popover-body" id="node-popover-body"></div>
+                </div>
+              </div>
+              <div class="graph-legend" id="graph-legend"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Maintenance</p>
+                  <h3>Graph admin</h3>
+                </div>
+              </div>
+              <div class="dashboard-grid two-up">
+                <article class="dashboard-card">
+                  <span class="label">Node types</span>
+                  <strong data-live="graph.nodeTypeCount">—</strong>
+                  <p data-live="graph.nodeTypeList">—</p>
+                </article>
+                <article class="dashboard-card">
+                  <span class="label">Relationship types</span>
+                  <strong data-live="graph.relTypeCount">—</strong>
+                  <p data-live="graph.relTypeList">—</p>
+                </article>
+              </div>
+              <div class="admin-form">
+                <label>
+                  <span>Selected node</span>
+                  <input type="text" value="Daily" readonly>
+                </label>
+                <label>
+                  <span>Node label</span>
+                  <input type="text" value="Process">
+                </label>
+                <label>
+                  <span>Relationship action</span>
+                  <select>
+                    <option>Add relationship</option>
+                    <option>Update property</option>
+                    <option>Archive node</option>
+                  </select>
+                </label>
+                <button class="primary-button">Save graph change</button>
+              </div>
+            </section>
+          </div>
+
+          <section class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Graph table</p>
+                <h3>Relationship registry（实时 Neo4j）</h3>
+              </div>
+            </div>
+            <div class="table-wrap" id="graph-rel-table">
+              <p class="muted-note">加载中…</p>
+            </div>
+          </section>
+        </section>
+
+        <section class="page-section" id="copilot">
+          <div class="section-banner">
+            <div>
+              <p class="eyebrow">Agent Q&amp;A</p>
+              <h2>ESS Agent Copilot</h2>
+              <p class="hero-copy">Ask what the product is, what each dashboard does, or how the graph view should be used. 也可以直接查询数据：库龄预警、未处理异常、MSU 汇总、冻结批次、生产计划、批次 6025A66471。</p>
+            </div>
+          </div>
+
+          <div class="panel copilot-panel">
+            <p class="eyebrow" style="margin:0 0 10px">常用问题</p>
+            <div class="suggestions">
+              <button class="chip prompt-button" data-prompt="What is PCC ESS Agent?">What is PCC ESS Agent?</button>
+              <button class="chip prompt-button" data-prompt="What can PCC ESS Agent do?">What can PCC ESS Agent do?</button>
+              <button class="chip prompt-button" data-prompt="What does Daily dashboard do?">What does Daily dashboard do?</button>
+              <button class="chip prompt-button" data-prompt="What does Knowledge Graph page do?">What does Knowledge Graph page do?</button>
+              <button class="chip prompt-button" data-prompt="库龄预警">库龄预警</button>
+              <button class="chip prompt-button" data-prompt="未处理异常">未处理异常</button>
+              <button class="chip prompt-button" data-prompt="MSU 汇总">MSU 汇总</button>
+              <button class="chip prompt-button" data-prompt="冻结批次">冻结批次</button>
+              <button class="chip prompt-button" data-prompt="生产计划">生产计划</button>
+              <button class="chip prompt-button" data-prompt="发运计划">发运计划</button>
+            </div>
+
+            <label class="qa-input" style="margin-top:16px">
+              <span>Your question</span>
+              <textarea id="copilot-input" rows="5" placeholder="例如：库龄预警 / 未处理异常 / MSU 汇总 / 冻结批次 / 生产计划 / 批次 6025A66471"></textarea>
+            </label>
+            <button class="primary-button" id="copilot-submit" style="margin-top:10px">Generate answer</button>
+
+            <div class="answer-box" id="copilot-answer" style="margin-top:18px">
+              <div class="answer-block">
+                <span class="label">Answer</span>
+                <p>Select a suggested question or type your own.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="script.js?v=20260520c"></script>
+</body>
+</html>
